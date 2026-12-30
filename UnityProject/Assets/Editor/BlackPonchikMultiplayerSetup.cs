@@ -35,7 +35,6 @@ namespace BlackPonchik.EditorTools
                 GameObject networkObject = new GameObject("BLACK PONCHIK Network Manager");
                 manager = networkObject.AddComponent<BlackPonchikNetworkManager>();
                 networkObject.AddComponent<NetworkConnectionPanel>();
-                networkObject.AddComponent<KcpTransport>();
             }
             else if (manager.GetComponent<NetworkConnectionPanel>() == null)
             {
