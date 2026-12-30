@@ -166,7 +166,11 @@ namespace BlackPonchik.EditorTools
 
             Text title = titleObject.AddComponent<Text>();
             title.text = "BLACK PONCHIK  |  CITY PROTOTYPE";
-            title.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
+            // Unity 6 uses LegacyRuntime.ttf for the built-in runtime font.
+            // Keep the older resource name as a fallback for older editor installs.
+            title.font = Resources.GetBuiltinResource<Font>("LegacyRuntime.ttf");
+            if (title.font == null)
+                title.font = Resources.GetBuiltinResource<Font>("Arial.ttf");
             title.fontSize = 34;
             title.alignment = TextAnchor.MiddleCenter;
             title.color = Color.white;
