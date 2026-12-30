@@ -6,13 +6,13 @@
 - Android-first and iOS target direction documented.
 - Unity project scaffold and local player profile/save system added.
 - Touch joystick, mobile action button, third-person controller, and follow camera added.
-- Editor utility creates the placeholder city scene and registers it in Build Settings.
+- Editor utility creates the placeholder city scene, registers it in Build Settings, and uses the Unity 6 built-in runtime font with a legacy fallback.
 - Mirror Networking dependency pinned through OpenUPM in the Unity package manifest.
 - KCP transport configured on UDP port 7777.
 - Multiplayer manager configured for up to 16 connections and automatic dedicated-server startup in headless builds.
-- Network player prefab generation, server-authoritative movement input, server-to-client transform synchronization, replicated display-name labels, four spawn positions, and a temporary Host/Client connection panel added.
+- Network player prefab generation, server-authoritative movement input, server-to-client transform synchronization, replicated display-name labels, four spawn positions, and a temporary Host/Client connection panel added. Re-running multiplayer setup now fills missing spawn points without replacing manually placed ones.
 - Server movement commands reject non-finite values, clamp planar input, apply a minimum acceptance interval, and time out stale input.
-- GitHub Actions repository-integrity workflow added to validate the Unity package manifest and required multiplayer source files.
+- GitHub Actions repository-integrity workflow added to validate the Unity package manifest, required multiplayer source files, and key source safeguards. A run for the latest push has not been returned by the GitHub API, so workflow execution remains unconfirmed.
 - Multiplayer setup instructions and third-party license notes added.
 
 ## Not yet verified
