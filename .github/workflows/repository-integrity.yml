@@ -30,3 +30,13 @@ jobs:
           grep -q 'serverInputMinInterval' UnityProject/Assets/Scripts/Networking/NetworkCityPlayer.cs
           grep -q 'LegacyRuntime.ttf' UnityProject/Assets/Editor/BlackPonchikSceneBuilder.cs
           grep -q 'Preserve any manually placed spawn points' UnityProject/Assets/Editor/BlackPonchikMultiplayerSetup.cs
+
+      - name: Verify mobile build pipeline sources
+        run: |
+          test -f .github/workflows/mobile-build.yml
+          test -f UnityProject/Assets/Editor/BlackPonchikBuildAutomation.cs
+          test -f UnityProject/Assets/Art/AppIcon.svg
+          test -f Docs/MOBILE_BUILDS.md
+          grep -q 'BuildAndroid' UnityProject/Assets/Editor/BlackPonchikBuildAutomation.cs
+          grep -q 'BuildIOSProject' UnityProject/Assets/Editor/BlackPonchikBuildAutomation.cs
+          grep -q 'UNITY_LICENSE' .github/workflows/mobile-build.yml
