@@ -37,3 +37,13 @@
 6. Build and profile Android, then validate the iOS pipeline separately.
 
 See [MULTIPLAYER.md](MULTIPLAYER.md) for the current network setup and limitations.
+
+
+## Mobile build preparation
+
+- Added a dedicated BLACK PONCHIK app icon source at `UnityProject/Assets/Art/AppIcon.svg`. The mobile workflow rasterizes it to a 1024x1024 PNG before Unity imports it, then applies it through Player Settings.
+- Added `BlackPonchikBuildAutomation.cs` with explicit Android APK and iOS Xcode-project build entry points. The build entry points create the prototype city scene if it is missing, set the application identifier and landscape orientation, apply the icon, and fail the build if Unity reports errors.
+- Added a manual GitHub Actions workflow at `.github/workflows/mobile-build.yml`. It creates an Android APK and an unsigned iOS Xcode project as separate downloadable artifacts.
+- The workflow requires a valid Unity license file stored as the repository Actions secret `UNITY_LICENSE`. No license secret is available to this workflow yet, so no successful build has been produced.
+- The iOS job currently exports an Xcode project, not an installable IPA. Producing a signed IPA additionally requires Apple signing assets and a macOS/Xcode archive-and-export step. Do not treat the unsigned Xcode project as an IPA.
+- Neither mobile build has yet been compiled or tested. The game remains an early prototype and the current build contains the generated placeholder city, not a finished open-world RP game.
