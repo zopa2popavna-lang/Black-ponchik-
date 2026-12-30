@@ -1,3 +1,4 @@
+using BlackPonchik.Core;
 using BlackPonchik.Input;
 using BlackPonchik.Player;
 using Mirror;
@@ -6,9 +7,8 @@ using UnityEngine;
 namespace BlackPonchik.Networking
 {
     /// <summary>
-    /// Server-authoritative prototype movement.
-    /// Clients send only a requested planar direction; the server applies movement
-    /// and NetworkTransform replicates the resulting transform to observers.
+    /// Server-authoritative prototype movement and replicated display name.
+    /// Clients send bounded input; the server applies movement and publishes the result.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public sealed class NetworkCityPlayer : NetworkBehaviour
@@ -19,12 +19,17 @@ namespace BlackPonchik.Networking
         [SerializeField, Min(0.05f)] private float inputSendInterval = 0.05f;
         [SerializeField, Min(0.1f)] private float inputTimeout = 0.3f;
 
+        [SyncVar(hook = nameof(OnDisplayNameChanged))]
+        private string displayName = "Житель";
+
         private CharacterController characterController;
         private VirtualJoystick movementJoystick;
         private Transform cameraTransform;
+        private Transform nameplateTransform;
+        private TextMesh nameplateText;
         private Vector3 serverMoveDirection;
         private float verticalVelocity;
-        private float nextInputSendTime;
+        private double nextInputSendTime;
         private double lastServerInputTime;
 
         private void Awake()
@@ -44,9 +49,11 @@ namespace BlackPonchik.Networking
         {
             base.OnStartClient();
 
-            // CharacterController simulation belongs to the server only.
             if (!isServer && characterController != null)
                 characterController.enabled = false;
+
+            CreateNameplate();
+            RefreshNameplate();
         }
 
         public override void OnStartLocalPlayer()
@@ -64,6 +71,11 @@ namespace BlackPonchik.Networking
                     follow.SetTarget(transform);
             }
 
+            string localName = ProfileBootstrap.Current != null
+                ? ProfileBootstrap.Current.displayName
+                : "Житель";
+            CmdSetDisplayName(localName);
+
             Debug.Log("BLACK PONCHIK: local network player ready.");
         }
 
@@ -76,12 +88,20 @@ namespace BlackPonchik.Networking
                 SimulateServerMovement();
         }
 
+        private void LateUpdate()
+        {
+            if (nameplateTransform == null || Camera.main == null)
+                return;
+
+            nameplateTransform.rotation = Camera.main.transform.rotation;
+        }
+
         private void ReadAndSendLocalInput()
         {
             if (NetworkTime.localTime < nextInputSendTime)
                 return;
 
-            nextInputSendTime = (float)NetworkTime.localTime + inputSendInterval;
+            nextInputSendTime = NetworkTime.localTime + inputSendInterval;
 
             Vector2 input = movementJoystick != null
                 ? movementJoystick.Value
@@ -112,10 +132,14 @@ namespace BlackPonchik.Networking
         private void CmdSetMovementDirection(Vector3 requestedDirection)
         {
             requestedDirection.y = 0f;
-
-            // Bound and normalize client input before using it on the server.
             serverMoveDirection = Vector3.ClampMagnitude(requestedDirection, 1f);
             lastServerInputTime = NetworkTime.time;
+        }
+
+        [Command]
+        private void CmdSetDisplayName(string requestedName)
+        {
+            displayName = SanitizeDisplayName(requestedName);
         }
 
         [Server]
@@ -142,6 +166,57 @@ namespace BlackPonchik.Networking
                 transform.rotation = Quaternion.Slerp(
                     transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
             }
+        }
+
+        private void CreateNameplate()
+        {
+            if (nameplateTransform != null)
+                return;
+
+            GameObject label = new GameObject("Player Nameplate");
+            label.transform.SetParent(transform, false);
+            label.transform.localPosition = new Vector3(0f, 2.25f, 0f);
+
+            nameplateText = label.AddComponent<TextMesh>();
+            nameplateText.anchor = TextAnchor.MiddleCenter;
+            nameplateText.alignment = TextAlignment.Center;
+            nameplateText.fontSize = 48;
+            nameplateText.characterSize = 0.08f;
+            nameplateText.color = Color.white;
+            nameplateText.richText = false;
+            nameplateText.text = displayName;
+            nameplateTransform = label.transform;
+        }
+
+        private void OnDisplayNameChanged(string oldValue, string newValue)
+        {
+            RefreshNameplate();
+        }
+
+        private void RefreshNameplate()
+        {
+            if (nameplateText != null)
+                nameplateText.text = displayName;
+        }
+
+        private static string SanitizeDisplayName(string value)
+        {
+            if (string.IsNullOrWhiteSpace(value))
+                return "Житель";
+
+            System.Text.StringBuilder builder = new System.Text.StringBuilder(20);
+            foreach (char character in value.Trim())
+            {
+                if (char.IsControl(character))
+                    continue;
+
+                builder.Append(character);
+                if (builder.Length >= 20)
+                    break;
+            }
+
+            string result = builder.ToString().Trim();
+            return string.IsNullOrWhiteSpace(result) ? "Житель" : result;
         }
     }
 }
