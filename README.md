@@ -1,6 +1,6 @@
 # BLACK PONCHIK
 
-A mobile multiplayer city role-play game for Android and iOS.
+A mobile city role-play game for Android and iOS, with multiplayer as a core system.
 
 ## Project direction
 
@@ -17,9 +17,12 @@ The first development target is a stable Android prototype. iOS support will be 
 
 ## Technology
 
-The project uses a clean Unity 6.7 LTS starter rather than importing a full game reimplementation whose broader gameplay scope does not match this non-combat city role-play direction.
+- Unity 6000.6.12f1.
+- Mirror Networking for client/server networking.
+- KCP transport over UDP for the multiplayer prototype.
+- Dedicated-server configuration for headless builds.
 
-Open [UnityProject](UnityProject/README.md) for setup instructions. The editor utility creates the first placeholder city scene.
+Open [UnityProject](UnityProject/README.md) for setup instructions and [MULTIPLAYER.md](Docs/MULTIPLAYER.md) for networking details.
 
 ## Asset policy
 
@@ -27,19 +30,9 @@ Only assets created by the project or assets that are licensed for use and redis
 
 ## Development status
 
-**Stage 0 - project setup**
-- [x] Project name and target platforms defined
-- [x] City role-play scope documented
-- [x] Third-party asset policy documented
-- [x] Clean Unity project scaffold and starter scripts added
-- [x] Scene-generation utility added
-- [ ] Verify Unity import and C# compilation
-- [ ] Generate and test the first city scene
-- [ ] Add the first job and reward loop
-- [ ] Establish the first Android test build
-- [ ] Validate the iOS build pipeline
+**Multiplayer foundation added, awaiting Unity verification.** The repository now includes a Mirror package dependency, network manager, KCP transport setup, network player prefab generator, transform synchronization, spawn points, and a temporary connection panel.
 
-See [BUILD_STATUS.md](Docs/BUILD_STATUS.md) for detailed progress.
+Unity compilation, three-client testing, dedicated-server deployment, and mobile builds have not yet been verified. See [BUILD_STATUS.md](Docs/BUILD_STATUS.md).
 
 ## License
 
