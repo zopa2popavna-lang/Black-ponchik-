@@ -1,0 +1,91 @@
+name: Build BLACK PONCHIK mobile prototypes
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  android-apk:
+    name: Android APK
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Prepare app icon
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='UnityProject/Assets/Art/AppIcon.svg', write_to='UnityProject/Assets/Art/AppIcon.png', output_width=1024, output_height=1024)"
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: UnityProject/Library
+          key: Library-Android-${{ hashFiles('UnityProject/Assets/**', 'UnityProject/Packages/**', 'UnityProject/ProjectSettings/**') }}
+          restore-keys: |
+            Library-Android-
+
+      - name: Build Android APK
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: UnityProject
+          unityVersion: auto
+          targetPlatform: Android
+          buildMethod: BlackPonchik.EditorTools.BlackPonchikBuildAutomation.BuildAndroid
+          androidExportType: androidPackage
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLACK-PONCHIK-Android-APK
+          path: build/Android/BlackPonchik.apk
+          if-no-files-found: error
+          retention-days: 14
+
+  ios-xcode-project:
+    name: iOS Xcode project (unsigned)
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - name: Check out project
+        uses: actions/checkout@v4
+        with:
+          lfs: true
+
+      - name: Prepare app icon
+        run: |
+          python -m pip install --disable-pip-version-check cairosvg
+          python -c "import cairosvg; cairosvg.svg2png(url='UnityProject/Assets/Art/AppIcon.svg', write_to='UnityProject/Assets/Art/AppIcon.png', output_width=1024, output_height=1024)"
+
+      - name: Cache Unity Library
+        uses: actions/cache@v4
+        with:
+          path: UnityProject/Library
+          key: Library-iOS-${{ hashFiles('UnityProject/Assets/**', 'UnityProject/Packages/**', 'UnityProject/ProjectSettings/**') }}
+          restore-keys: |
+            Library-iOS-
+
+      - name: Export iOS Xcode project
+        uses: game-ci/unity-builder@v4
+        env:
+          UNITY_LICENSE: ${{ secrets.UNITY_LICENSE }}
+        with:
+          projectPath: UnityProject
+          unityVersion: auto
+          targetPlatform: iOS
+          buildMethod: BlackPonchik.EditorTools.BlackPonchikBuildAutomation.BuildIOSProject
+
+      - name: Upload unsigned Xcode project
+        uses: actions/upload-artifact@v4
+        with:
+          name: BLACK-PONCHIK-iOS-Xcode-Project
+          path: build/iOS
+          if-no-files-found: error
+          retention-days: 14
