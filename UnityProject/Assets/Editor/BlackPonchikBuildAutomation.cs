@@ -22,14 +22,14 @@ namespace BlackPonchik.EditorTools
             EditorUserBuildSettings.exportAsGoogleAndroidProject = false;
             PlayerSettings.Android.targetArchitectures = AndroidArchitecture.ARM64;
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.Android, ScriptingImplementation.IL2CPP);
-            Build("build/Android/BlackPonchik.apk", BuildTarget.Android);
+            Build(GetWorkspaceBuildPath("Android/BlackPonchik.apk"), BuildTarget.Android);
         }
 
         public static void BuildIOSProject()
         {
             PrepareProject(NamedBuildTarget.iOS);
             PlayerSettings.SetScriptingBackend(NamedBuildTarget.iOS, ScriptingImplementation.IL2CPP);
-            Build("build/iOS", BuildTarget.iOS);
+            Build(GetWorkspaceBuildPath("iOS"), BuildTarget.iOS);
         }
 
         private static void PrepareProject(NamedBuildTarget target)
@@ -118,6 +118,15 @@ namespace BlackPonchik.EditorTools
                     icons[i].SetTexture(icon);
             }
             PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, icons);
+        }
+
+        private static string GetWorkspaceBuildPath(string relativePath)
+        {
+            DirectoryInfo projectDirectory = Directory.GetParent(Application.dataPath);
+            DirectoryInfo workspaceDirectory = projectDirectory != null ? projectDirectory.Parent : null;
+            if (workspaceDirectory == null)
+                throw new BuildFailedException("Could not resolve repository workspace path.");
+            return Path.Combine(workspaceDirectory.FullName, "build", relativePath);
         }
 
         private static void Build(string outputPath, BuildTarget target)
