@@ -3,11 +3,9 @@ using System.IO;
 using System.Linq;
 using System.Reflection;
 using UnityEditor;
-using UnityEditor.Build.Reporting;
-using UnityEditor.SceneManagement;
 using UnityEditor.Build;
+using UnityEditor.Build.Reporting;
 using UnityEngine;
-using UnityEngine.SceneManagement;
 
 namespace BlackPonchik.EditorTools
 {
@@ -39,7 +37,7 @@ namespace BlackPonchik.EditorTools
             if (!File.Exists(ScenePath))
                 BlackPonchikSceneBuilder.CreateCityPrototypeScene();
 
-            var scenes = EditorBuildSettings.scenes
+            string[] scenes = EditorBuildSettings.scenes
                 .Where(scene => scene.enabled && File.Exists(scene.path))
                 .Select(scene => scene.path)
                 .ToArray();
@@ -64,10 +62,7 @@ namespace BlackPonchik.EditorTools
         private static void ApplyAppIcon(NamedBuildTarget target)
         {
             if (!File.Exists(IconPath))
-            {
-                Debug.LogWarning("App icon PNG is missing. Build will use Unity's default icon.");
-                return;
-            }
+                throw new BuildFailedException("App icon PNG is missing: " + IconPath);
 
             AssetDatabase.ImportAsset(IconPath, ImportAssetOptions.ForceUpdate);
             Texture2D icon = AssetDatabase.LoadAssetAtPath<Texture2D>(IconPath);
@@ -86,8 +81,70 @@ namespace BlackPonchik.EditorTools
                 iconSlots[i] = icon;
             PlayerSettings.SetIcons(target, iconSlots, iconKind);
 
-            // Android's adaptive and round icon APIs live in an optional platform
-            // extension assembly. Resolve it only on Android builds so the iOS
-            // build can compile even when Android Build Support is not installed.
             if (target == NamedBuildTarget.Android)
                 ApplyAndroidExtendedIcons(icon);
+        }
+
+        private static void ApplyAndroidExtendedIcons(Texture2D icon)
+        {
+            Type kindType = Type.GetType(
+                "UnityEditor.Android.AndroidPlatformIconKind, UnityEditor.Android.Extensions", false);
+            if (kindType == null)
+            {
+                Debug.LogWarning("Android adaptive icon extension is unavailable; legacy app icons were applied.");
+                return;
+            }
+
+            ApplyAndroidIconKind(icon, kindType, "Adaptive", true);
+            ApplyAndroidIconKind(icon, kindType, "Round", false);
+        }
+
+        private static void ApplyAndroidIconKind(Texture2D icon, Type kindType, string fieldName, bool layered)
+        {
+            FieldInfo field = kindType.GetField(fieldName, BindingFlags.Public | BindingFlags.Static);
+            if (field == null)
+                return;
+
+            PlatformIconKind kind = field.GetValue(null) as PlatformIconKind;
+            if (kind == null)
+                return;
+
+            PlatformIcon[] icons = PlayerSettings.GetPlatformIcons(NamedBuildTarget.Android, kind);
+            for (int i = 0; i < icons.Length; i++)
+            {
+                if (layered)
+                    icons[i].SetTextures(new[] { icon, icon });
+                else
+                    icons[i].SetTexture(icon);
+            }
+            PlayerSettings.SetPlatformIcons(NamedBuildTarget.Android, kind, icons);
+        }
+
+        private static void Build(string outputPath, BuildTarget target)
+        {
+            string directory = Path.GetDirectoryName(outputPath);
+            if (!string.IsNullOrEmpty(directory))
+                Directory.CreateDirectory(directory);
+
+            string[] scenes = EditorBuildSettings.scenes
+                .Where(scene => scene.enabled && File.Exists(scene.path))
+                .Select(scene => scene.path)
+                .ToArray();
+
+            BuildReport report = BuildPipeline.BuildPlayer(new BuildPlayerOptions
+            {
+                scenes = scenes,
+                locationPathName = outputPath,
+                target = target,
+                options = BuildOptions.None
+            });
+
+            if (report.summary.result != BuildResult.Succeeded)
+                throw new BuildFailedException("Build failed: " + report.summary.result +
+                    " | errors: " + report.summary.totalErrors);
+
+            Debug.Log("BLACK PONCHIK build complete: " + outputPath +
+                " | size: " + report.summary.totalSize + " bytes");
+        }
+    }
+}
