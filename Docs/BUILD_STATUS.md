@@ -10,7 +10,8 @@
 - Mirror Networking dependency pinned through OpenUPM in the Unity package manifest.
 - KCP transport configured on UDP port 7777.
 - Multiplayer manager configured for up to 16 connections and automatic dedicated-server startup in headless builds.
-- Network player prefab generation, client-to-server transform synchronization, four spawn positions, and a temporary Host/Client connection panel added.
+- Network player prefab generation, server-authoritative movement input, server-to-client transform synchronization, replicated display-name labels, four spawn positions, and a temporary Host/Client connection panel added.
+- GitHub Actions repository-integrity workflow added to validate the Unity package manifest and required multiplayer source files.
 - Multiplayer setup instructions and third-party license notes added.
 
 ## Not yet verified
@@ -19,6 +20,7 @@
 - C# compilation in the pinned Unity editor.
 - Multiplayer scene generation in Unity Editor.
 - Three separate clients connecting and seeing each other move.
+- GitHub Actions integrity workflow result for the latest commit.
 - Linux dedicated-server build and public network reachability.
 - Android build and on-device performance.
 - iOS build and signing.
