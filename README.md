@@ -17,9 +17,9 @@ The first development target is a stable Android prototype. iOS support will be 
 
 ## Technology
 
-The project will use Unity. An earlier candidate, SanAndreasUnity, was reviewed for its multiplayer and Android support, but it is not being imported because its broader gameplay scope is not a suitable foundation for this non-combat city role-play project.
+The project uses a clean Unity 6.7 LTS starter rather than importing a full game reimplementation whose broader gameplay scope does not match this non-combat city role-play direction.
 
-See [ENGINE_SETUP.md](Docs/ENGINE_SETUP.md) for the current setup plan.
+Open [UnityProject](UnityProject/README.md) for setup instructions. The editor utility creates the first placeholder city scene.
 
 ## Asset policy
 
@@ -31,12 +31,15 @@ Only assets created by the project or assets that are licensed for use and redis
 - [x] Project name and target platforms defined
 - [x] City role-play scope documented
 - [x] Third-party asset policy documented
-- [ ] Create clean Unity project foundation
-- [ ] Build first city block and character controller
-- [ ] Add touch controls and mobile UI
-- [ ] Add first job and reward loop
-- [ ] Establish first Android test build
-- [ ] Validate iOS build pipeline
+- [x] Clean Unity project scaffold and starter scripts added
+- [x] Scene-generation utility added
+- [ ] Verify Unity import and C# compilation
+- [ ] Generate and test the first city scene
+- [ ] Add the first job and reward loop
+- [ ] Establish the first Android test build
+- [ ] Validate the iOS build pipeline
+
+See [BUILD_STATUS.md](Docs/BUILD_STATUS.md) for detailed progress.
 
 ## License
 
