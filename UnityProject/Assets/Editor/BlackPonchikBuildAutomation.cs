@@ -5,6 +5,8 @@ using UnityEditor;
 using UnityEditor.Build.Reporting;
 using UnityEditor.SceneManagement;
 using UnityEditor.Build;
+using UnityEditor.Android;
+using UnityEditor.iOS;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -73,9 +75,43 @@ namespace BlackPonchik.EditorTools
             if (icon == null)
                 throw new BuildFailedException("Could not import app icon at " + IconPath);
 
-            PlayerSettings.SetIcons(target, new[] { icon }, target == NamedBuildTarget.iOS
-                ? IconKind.Application
-                : IconKind.Any);
+            if (target == NamedBuildTarget.Android)
+            {
+                ApplyAndroidIcons(icon);
+            }
+            else if (target == NamedBuildTarget.iOS)
+            {
+                PlatformIcon[] icons = PlayerSettings.GetPlatformIcons(
+                    NamedBuildTarget.iOS, iOSPlatformIconKind.Application);
+                for (int i = 0; i < icons.Length; i++)
+                    icons[i].SetTexture(icon);
+                PlayerSettings.SetPlatformIcons(
+                    NamedBuildTarget.iOS, iOSPlatformIconKind.Application, icons);
+            }
+        }
+
+        private static void ApplyAndroidIcons(Texture2D icon)
+        {
+            PlatformIcon[] adaptive = PlayerSettings.GetPlatformIcons(
+                NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive);
+            for (int i = 0; i < adaptive.Length; i++)
+                adaptive[i].SetTextures(new[] { icon, icon });
+            PlayerSettings.SetPlatformIcons(
+                NamedBuildTarget.Android, AndroidPlatformIconKind.Adaptive, adaptive);
+
+            PlatformIcon[] round = PlayerSettings.GetPlatformIcons(
+                NamedBuildTarget.Android, AndroidPlatformIconKind.Round);
+            for (int i = 0; i < round.Length; i++)
+                round[i].SetTexture(icon);
+            PlayerSettings.SetPlatformIcons(
+                NamedBuildTarget.Android, AndroidPlatformIconKind.Round, round);
+
+            PlatformIcon[] legacy = PlayerSettings.GetPlatformIcons(
+                NamedBuildTarget.Android, AndroidPlatformIconKind.Legacy);
+            for (int i = 0; i < legacy.Length; i++)
+                legacy[i].SetTexture(icon);
+            PlayerSettings.SetPlatformIcons(
+                NamedBuildTarget.Android, AndroidPlatformIconKind.Legacy, legacy);
         }
 
         private static void Build(string outputPath, BuildTarget target)
