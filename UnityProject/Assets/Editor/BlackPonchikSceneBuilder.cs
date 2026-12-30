@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using BlackPonchik.Core;
 using BlackPonchik.Input;
 using BlackPonchik.Player;
 using UnityEditor;
@@ -34,7 +35,7 @@ namespace BlackPonchik.EditorTools
             CharacterController characterController = player.AddComponent<CharacterController>();
             characterController.height = 2f;
             characterController.radius = 0.42f;
-            characterController.center = new Vector3(0f, 1f, 0f);
+            characterController.center = Vector3.zero;
             characterController.stepOffset = 0.3f;
 
             CityCharacterController movement = player.AddComponent<CityCharacterController>();
@@ -56,6 +57,7 @@ namespace BlackPonchik.EditorTools
 
             CreateTitle(canvas.transform);
             CreateEventSystem();
+            new GameObject("Profile Bootstrap").AddComponent<ProfileBootstrap>();
 
             EditorSceneManager.MarkSceneDirty(scene);
             EditorSceneManager.SaveScene(scene, ScenePath);
@@ -176,8 +178,7 @@ namespace BlackPonchik.EditorTools
             if (Object.FindObjectOfType<EventSystem>() != null)
                 return;
 
-            GameObject eventSystem = new GameObject(
-                "EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
         }
 
         private static void SetReference(Object target, string propertyName, Object value)
