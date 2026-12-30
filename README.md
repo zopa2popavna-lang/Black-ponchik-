@@ -1,39 +1,40 @@
 # BLACK PONCHIK
 
-A mobile role-play game project for Android and iOS, built around an open Unity foundation.
+A mobile multiplayer city role-play game for Android and iOS.
 
 ## Project direction
 
-BLACK PONCHIK is planned as a multiplayer city role-play game with:
-- character creation and profiles;
-- a living city with enterable public locations;
-- vehicles and driving;
-- jobs, legal activities, and an in-game economy;
-- housing, businesses, inventory, and clothing;
+BLACK PONCHIK is focused on everyday city role-play:
+- character creation, profiles, and progression;
+- a living city with public places and activities;
+- vehicles, driving, parking, and transport;
+- jobs, tasks, rewards, and a balanced economy;
+- housing, businesses, clothing, and inventory;
 - multiplayer sessions, chat, and server-side persistence;
 - touch-first mobile controls and a mobile-friendly interface.
 
-The first development target is a stable Android build. iOS support will be validated separately through Unity's iOS build pipeline.
+The first development target is a stable Android prototype. iOS support will be validated separately through Unity's iOS build pipeline.
 
-## Engine foundation
+## Technology
 
-The candidate foundation is [SanAndreasUnity](https://github.com/in0finite/SanAndreasUnity), an open-source Unity reimplementation with multiplayer support and an Android-tested build path.
+The project will use Unity. An earlier candidate, SanAndreasUnity, was reviewed for its multiplayer and Android support, but it is not being imported because its broader gameplay scope is not a suitable foundation for this non-combat city role-play project.
 
-This repository is the BLACK PONCHIK project space. The upstream engine source has not yet been imported; see [ENGINE_SETUP.md](Docs/ENGINE_SETUP.md) for the exact integration status and next step.
+See [ENGINE_SETUP.md](Docs/ENGINE_SETUP.md) for the current setup plan.
 
-## Important asset policy
+## Asset policy
 
-The project will only ship assets that we created, licensed, or are otherwise permitted to redistribute. The upstream engine's MIT license applies to its code, not to third-party game assets. Original GTA assets are not included here. Do not upload copyrighted game files, extracted maps, models, textures, audio, or fonts unless redistribution is explicitly permitted.
+Only assets created by the project or assets that are licensed for use and redistribution may be included. Do not upload copyrighted game files, extracted maps, models, textures, audio, or fonts unless redistribution is explicitly permitted.
 
 ## Development status
 
 **Stage 0 - project setup**
 - [x] Project name and target platforms defined
-- [x] Candidate Unity foundation reviewed
-- [x] Legal asset policy documented
-- [ ] Import upstream Unity project and required submodules
-- [ ] Audit mobile input, UI, and project settings
-- [ ] Replace branding and build identifiers
+- [x] City role-play scope documented
+- [x] Third-party asset policy documented
+- [ ] Create clean Unity project foundation
+- [ ] Build first city block and character controller
+- [ ] Add touch controls and mobile UI
+- [ ] Add first job and reward loop
 - [ ] Establish first Android test build
 - [ ] Validate iOS build pipeline
 
