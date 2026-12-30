@@ -1,31 +1,37 @@
 # Development status
 
-## Completed in the repository
+## Implemented in the repository
 
 - Project name: BLACK PONCHIK.
 - Android-first and iOS target direction documented.
-- Clean Unity project scaffold created in `UnityProject/`.
-- Unity version pinned to 6000.6.12f1 (Unity 6.7 LTS).
-- Local player profile model, bootstrap, and PlayerPrefs JSON persistence added.
-- Touch joystick and reusable mobile action button added.
-- Third-person city movement controller added.
-- Smooth follow camera added.
-- Editor menu utility added to generate a placeholder city prototype scene and register it in Build Settings.
-- Third-party asset policy documented.
+- Unity project scaffold and local player profile/save system added.
+- Touch joystick, mobile action button, third-person controller, and follow camera added.
+- Editor utility creates the placeholder city scene and registers it in Build Settings.
+- Mirror Networking dependency pinned through OpenUPM in the Unity package manifest.
+- KCP transport configured on UDP port 7777.
+- Multiplayer manager configured for up to 16 connections and automatic dedicated-server startup in headless builds.
+- Network player prefab generation, client-to-server transform synchronization, four spawn positions, and a temporary Host/Client connection panel added.
+- Multiplayer setup instructions and third-party license notes added.
 
 ## Not yet verified
 
-- Unity import and C# compilation.
-- Scene generation inside Unity Editor.
+- Unity Package Manager resolution of Mirror.
+- C# compilation in the pinned Unity editor.
+- Multiplayer scene generation in Unity Editor.
+- Three separate clients connecting and seeing each other move.
+- Linux dedicated-server build and public network reachability.
 - Android build and on-device performance.
 - iOS build and signing.
-- Multiplayer networking and server persistence.
+- Account authentication, server-authoritative movement, chat, and cloud persistence.
 
 ## Next milestones
 
-1. Open the UnityProject folder in Unity 6.7 LTS and resolve any compile/import issues.
-2. Generate and test CityPrototype.
-3. Add interaction points and a first simple job loop.
-4. Add vehicle driving and parking.
-5. Build and profile on Android.
-6. Validate the iOS pipeline separately.
+1. Open the UnityProject folder in Unity 6000.6.12f1 and resolve package/import/compiler issues.
+2. Run **BLACK PONCHIK > Setup Multiplayer Prototype**.
+3. Test one Host plus two Client instances on a local network.
+4. Replace client-authoritative prototype movement with server-authoritative movement before public tests.
+5. Build the Linux dedicated server and deploy it only after network/security checks.
+6. Add account authentication and safe server-side profile persistence.
+7. Build and profile Android, then validate the iOS pipeline separately.
+
+See [MULTIPLAYER.md](MULTIPLAYER.md) for the current network setup and limitations.
