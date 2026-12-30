@@ -37,3 +37,9 @@ Unity compilation, three-client testing, dedicated-server deployment, and mobile
 ## License
 
 Project-specific code and assets added here will receive their own license notice. Third-party components retain their original licenses. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
+
+## Browser prototype
+
+A separate experimental browser build now lives in [web/](web/README.md). It contains a small 3D city blockout, a third-person character, touch controls, a fullscreen request button, and a PWA manifest. It is an early prototype, not yet connected to the multiplayer server.
+
+The repository includes a GitHub Pages deployment workflow at [publish-web.yml](.github/workflows/publish-web.yml). The published URL will appear in the workflow deployment output after GitHub Pages is enabled for the repository and a deployment succeeds.
