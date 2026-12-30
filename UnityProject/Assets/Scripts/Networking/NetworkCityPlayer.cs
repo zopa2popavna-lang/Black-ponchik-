@@ -58,7 +58,7 @@ namespace BlackPonchik.Networking
 
             Vector2 input = movementJoystick != null
                 ? movementJoystick.Value
-                : new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+                : new Vector2(UnityEngine.Input.GetAxisRaw("Horizontal"), UnityEngine.Input.GetAxisRaw("Vertical"));
 
             Vector3 direction = new Vector3(input.x, 0f, input.y);
 
