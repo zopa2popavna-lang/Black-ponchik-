@@ -106,7 +106,7 @@ namespace BlackPonchik.EditorTools
             player.AddComponent<NetworkIdentity>();
             NetworkTransformReliable networkTransform =
                 player.AddComponent<NetworkTransformReliable>();
-            networkTransform.syncDirection = SyncDirection.ClientToServer;
+            networkTransform.syncDirection = SyncDirection.ServerToClient;
             networkTransform.coordinateSpace = CoordinateSpace.World;
             networkTransform.syncInterval = 0.05f;
             player.AddComponent<NetworkCityPlayer>();
