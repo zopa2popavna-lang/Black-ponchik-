@@ -6,7 +6,7 @@
 - Android-first and iOS target direction documented.
 - Clean Unity project scaffold created in `UnityProject/`.
 - Unity version pinned to 6000.6.12f1 (Unity 6.7 LTS).
-- Local player profile model and PlayerPrefs JSON persistence added.
+- Local player profile model, bootstrap, and PlayerPrefs JSON persistence added.
 - Touch joystick and reusable mobile action button added.
 - Third-person city movement controller added.
 - Smooth follow camera added.
