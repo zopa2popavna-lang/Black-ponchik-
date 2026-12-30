@@ -12,7 +12,7 @@
 
 ## Install / resolve packages
 
-The Unity project uses the OpenUPM scoped registry for the pinned Mirror package version. Unity Package Manager resolves it from the project manifest when the project is opened. Git must be installed if a Git-based package is used; this project currently uses the registry dependency.
+The Unity project uses the OpenUPM scoped registry and pins `com.mirrornetworking.mirror` to version `96.6.4` in the project manifest. Unity Package Manager resolves the dependency when the project is opened.
 
 ## Generate the multiplayer scene
 
