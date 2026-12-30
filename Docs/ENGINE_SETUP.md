@@ -1,35 +1,47 @@
-# Engine integration status
+# Unity foundation and integration plan
 
-## Selected foundation
+## Decision
 
+Use a clean Unity project as the base for BLACK PONCHIK rather than importing a full game reimplementation whose wider gameplay scope does not match this project's non-combat city role-play direction.
+
+An earlier candidate was reviewed:
+- Project: SanAndreasUnity
 - Repository: https://github.com/in0finite/SanAndreasUnity
-- Default branch reviewed: `dev`
-- Unity project version in upstream: `2020.3.26f1`
-- Upstream license: MIT
-- Upstream describes Android builds and multiplayer as supported/tested.
-- Upstream setup opens `Assets/Scenes/Startup.unity`.
+- Unity version shown in its project settings: `2020.3.26f1`
+- Its README describes multiplayer and Android support.
 
-## Current limitation
+It is **not imported** into this repository.
 
-The GitHub connection can read the upstream repository and write files to this repository, but it does not expose a repository-fork operation. Rebuilding the full Unity project by copying API-visible files is not reliable: the project contains binary assets and Git submodules, and the submodule contents must be fetched separately.
+## First Unity project setup
 
-Therefore, the upstream Unity project has **not** been copied into this repository yet. Do not treat this repository as an importable Unity project until the source and submodules are present.
+Create a clean Unity 3D project with:
+- a mobile-friendly render pipeline and quality settings;
+- one bootstrap scene and one test city scene;
+- a touch-first input layer;
+- a simple third-person character controller;
+- a vehicle driving prototype;
+- UI scaling for phone and tablet aspect ratios;
+- a data layer for player profiles, jobs, inventory, and currency.
 
-## Required import
+Keep the first playable build small. A compact test block with one character, one vehicle, one job, and a saved profile is more useful than a giant empty map.
 
-Create a GitHub fork of the upstream repository, then set the fork's repository name to `Black-ponchik-` if GitHub permits the rename. Keep the original upstream history and all submodule references. After that, project branding and safe role-play systems can be implemented on top of the fork.
+## Planned implementation order
 
-If retaining this separate repository is important, the full upstream project must be imported with Git while preserving history and initializing submodules. A file-by-file web upload is not an acceptable substitute.
+1. Project settings, folders, and scene loading.
+2. Character controller and camera.
+3. Mobile joystick and action buttons.
+4. Vehicle entry, driving, and parking.
+5. City block, public interiors, and navigation.
+6. Job tasks, rewards, and economy.
+7. Profile, inventory, clothing, and housing.
+8. Multiplayer identity, chat, and persistence.
+9. Android performance and build pipeline.
+10. iOS build validation.
 
-## Scope for the first playable build
+## Platform notes
 
-Prioritize non-combat role-play systems:
-1. Mobile main menu and character profile.
-2. Character movement and touch controls.
-3. Vehicle entry, driving, and parking.
-4. City navigation and public locations.
-5. Jobs, tasks, rewards, and economy.
-6. Clothing, inventory, housing, and businesses.
-7. Multiplayer identity, chat, and persistence.
+Android is the first target. iOS builds require Unity's iOS toolchain and a supported macOS/Xcode build environment. Do not promise an IPA until an actual build has succeeded.
 
-Do not add combat mechanics or real-world weapon instructions. Keep the first prototype focused on city life and role-play.
+## Assets and licensing
+
+Use original or properly licensed assets only. Keep third-party notices with any imported package. Do not include copyrighted game archives or extracted game content.
