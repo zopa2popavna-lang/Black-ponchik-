@@ -51,6 +51,8 @@ namespace BlackPonchik.EditorTools
             transport.Port = BlackPonchikNetworkManager.DefaultPort;
             manager.transport = transport;
 
+            CreateSpawnPoints();
+
             GameObject offlinePlayer = GameObject.Find("Player");
             if (offlinePlayer != null)
                 offlinePlayer.SetActive(false);
@@ -61,6 +63,27 @@ namespace BlackPonchik.EditorTools
             Debug.Log(
                 "BLACK PONCHIK: multiplayer prototype configured. " +
                 "Use the online panel to host or connect. Server port: 7777.");
+        }
+
+        private static void CreateSpawnPoints()
+        {
+            if (Object.FindObjectsOfType<NetworkStartPosition>().Length > 0)
+                return;
+
+            Vector3[] positions =
+            {
+                new Vector3(0f, 1f, 0f),
+                new Vector3(3f, 1f, 0f),
+                new Vector3(-3f, 1f, 0f),
+                new Vector3(0f, 1f, 4f)
+            };
+
+            for (int i = 0; i < positions.Length; i++)
+            {
+                GameObject spawn = new GameObject("Network Spawn " + (i + 1));
+                spawn.transform.position = positions[i];
+                spawn.AddComponent<NetworkStartPosition>();
+            }
         }
 
         private static GameObject CreateOrLoadPlayerPrefab()
