@@ -67,9 +67,7 @@ namespace BlackPonchik.EditorTools
 
         private static void CreateSpawnPoints()
         {
-            if (Object.FindObjectsOfType<NetworkStartPosition>().Length > 0)
-                return;
-
+            NetworkStartPosition[] existing = Object.FindObjectsOfType<NetworkStartPosition>();
             Vector3[] positions =
             {
                 new Vector3(0f, 1f, 0f),
@@ -78,7 +76,8 @@ namespace BlackPonchik.EditorTools
                 new Vector3(0f, 1f, 4f)
             };
 
-            for (int i = 0; i < positions.Length; i++)
+            // Preserve any manually placed spawn points and fill only the missing slots.
+            for (int i = existing.Length; i < positions.Length; i++)
             {
                 GameObject spawn = new GameObject("Network Spawn " + (i + 1));
                 spawn.transform.position = positions[i];
