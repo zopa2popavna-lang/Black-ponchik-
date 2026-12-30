@@ -11,6 +11,7 @@
 - KCP transport configured on UDP port 7777.
 - Multiplayer manager configured for up to 16 connections and automatic dedicated-server startup in headless builds.
 - Network player prefab generation, server-authoritative movement input, server-to-client transform synchronization, replicated display-name labels, four spawn positions, and a temporary Host/Client connection panel added.
+- Server movement commands reject non-finite values, clamp planar input, apply a minimum acceptance interval, and time out stale input.
 - GitHub Actions repository-integrity workflow added to validate the Unity package manifest and required multiplayer source files.
 - Multiplayer setup instructions and third-party license notes added.
 
@@ -24,16 +25,15 @@
 - Linux dedicated-server build and public network reachability.
 - Android build and on-device performance.
 - iOS build and signing.
-- Account authentication, server-authoritative movement, chat, and cloud persistence.
+- Account authentication and cloud persistence.
 
 ## Next milestones
 
-1. Open the UnityProject folder in Unity 6000.6.12f1 and resolve package/import/compiler issues.
+1. Open the UnityProject folder in the pinned Unity editor and resolve package/import/compiler issues.
 2. Run **BLACK PONCHIK > Setup Multiplayer Prototype**.
 3. Test one Host plus two Client instances on a local network.
-4. Replace client-authoritative prototype movement with server-authoritative movement before public tests.
-5. Build the Linux dedicated server and deploy it only after network/security checks.
-6. Add account authentication and safe server-side profile persistence.
-7. Build and profile Android, then validate the iOS pipeline separately.
+4. Build the Linux dedicated server and deploy it only after network/security checks.
+5. Add account authentication and safe server-side profile persistence.
+6. Build and profile Android, then validate the iOS pipeline separately.
 
 See [MULTIPLAYER.md](MULTIPLAYER.md) for the current network setup and limitations.
