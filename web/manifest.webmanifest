@@ -1,0 +1,12 @@
+{
+  "name": "BLACK PONCHIK",
+  "short_name": "PONCHIK",
+  "description": "Городская RP-игра в браузере",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "landscape",
+  "background_color": "#08090d",
+  "theme_color": "#09090d",
+  "icons": []
+}
