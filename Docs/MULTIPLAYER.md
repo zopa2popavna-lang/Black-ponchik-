@@ -8,7 +8,8 @@
 - Prototype connection limit: 16 players (the initial acceptance target is 3 simultaneous players).
 - Dedicated server mode starts automatically in a headless player build.
 - A temporary in-game panel supports Host and direct-IP Client connections.
-- Player transforms are synchronized with Mirror NetworkTransformReliable.
+- Player movement is simulated on the server; clients send bounded movement input.
+- Player transforms are replicated from server to clients with Mirror NetworkTransformReliable.
 
 ## Install / resolve packages
 
@@ -33,7 +34,7 @@ Do not expose a server publicly until firewall rules, authentication, rate limit
 ## Important prototype limitations
 
 - This is networking scaffolding, not a finished multiplayer game.
-- Movement currently uses client authority for the first connectivity prototype. It is not cheat-resistant and must be replaced with server-authoritative movement before public gameplay.
+- Movement is server-authoritative at the prototype level: clients send a bounded direction vector, and the server applies CharacterController movement. Production anti-cheat, speed validation, collision checks, and rate limiting are still required.
 - There is no matchmaking, account authentication, chat, anti-cheat, persistence integration, or production hosting configured yet.
 - Do not put Supabase secret/service-role keys in the Unity client. A separate trusted backend must mediate privileged database operations.
 - The old local profile code remains unchanged and is not yet synchronized to other players.
@@ -42,5 +43,6 @@ Do not expose a server publicly until firewall rules, authentication, rate limit
 
 - One host and two remote clients can enter the same test city.
 - Each player sees the other two player avatars move.
+- Client movement requests are applied by the server, not directly by the owning client.
 - A client disconnect does not stop the dedicated server.
 - Server accepts no more than the configured maximum connections.
