@@ -9,6 +9,7 @@
 - Dedicated server mode starts automatically in a headless player build.
 - A temporary in-game panel supports Host and direct-IP Client connections.
 - Player movement is simulated on the server; clients send bounded movement input.
+- Player display names are sanitized on the server and replicated to clients as simple nameplates.
 - Player transforms are replicated from server to clients with Mirror NetworkTransformReliable.
 
 ## Install / resolve packages
@@ -35,6 +36,7 @@ Do not expose a server publicly until firewall rules, authentication, rate limit
 
 - This is networking scaffolding, not a finished multiplayer game.
 - Movement is server-authoritative at the prototype level: clients send a bounded direction vector, and the server applies CharacterController movement. Production anti-cheat, speed validation, collision checks, and rate limiting are still required.
+- Display names are currently sourced from the local profile and sanitized for display. They are not authenticated; trusted account identity must be added before release.
 - There is no matchmaking, account authentication, chat, anti-cheat, persistence integration, or production hosting configured yet.
 - Do not put Supabase secret/service-role keys in the Unity client. A separate trusted backend must mediate privileged database operations.
 - The old local profile code remains unchanged and is not yet synchronized to other players.
@@ -42,7 +44,7 @@ Do not expose a server publicly until firewall rules, authentication, rate limit
 ## Acceptance test
 
 - One host and two remote clients can enter the same test city.
-- Each player sees the other two player avatars move.
+- Each player sees the other two player avatars move, with their display names above them.
 - Client movement requests are applied by the server, not directly by the owning client.
 - A client disconnect does not stop the dedicated server.
 - Server accepts no more than the configured maximum connections.
