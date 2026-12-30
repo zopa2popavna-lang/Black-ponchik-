@@ -8,7 +8,7 @@ namespace BlackPonchik.Networking
 {
     /// <summary>
     /// Server-authoritative prototype movement and replicated display name.
-    /// Clients send bounded input; the server applies movement and publishes the result.
+    /// Clients send bounded input; the server validates, rate-limits and applies movement.
     /// </summary>
     [RequireComponent(typeof(CharacterController))]
     public sealed class NetworkCityPlayer : NetworkBehaviour
@@ -18,6 +18,7 @@ namespace BlackPonchik.Networking
         [SerializeField] private float gravity = -20f;
         [SerializeField, Min(0.05f)] private float inputSendInterval = 0.05f;
         [SerializeField, Min(0.1f)] private float inputTimeout = 0.3f;
+        [SerializeField, Min(0.01f)] private float serverInputMinInterval = 0.025f;
 
         [SyncVar(hook = nameof(OnDisplayNameChanged))]
         private string displayName = "Житель";
@@ -31,6 +32,7 @@ namespace BlackPonchik.Networking
         private float verticalVelocity;
         private double nextInputSendTime;
         private double lastServerInputTime;
+        private double nextServerInputAcceptTime;
 
         private void Awake()
         {
@@ -42,7 +44,9 @@ namespace BlackPonchik.Networking
             base.OnStartServer();
             if (characterController != null)
                 characterController.enabled = true;
+
             lastServerInputTime = NetworkTime.time;
+            nextServerInputAcceptTime = NetworkTime.time;
         }
 
         public override void OnStartClient()
@@ -131,9 +135,19 @@ namespace BlackPonchik.Networking
         [Command(channel = Channels.Unreliable)]
         private void CmdSetMovementDirection(Vector3 requestedDirection)
         {
+            double now = NetworkTime.time;
+            if (now < nextServerInputAcceptTime)
+                return;
+
+            if (!IsFinite(requestedDirection.x) ||
+                !IsFinite(requestedDirection.y) ||
+                !IsFinite(requestedDirection.z))
+                return;
+
             requestedDirection.y = 0f;
             serverMoveDirection = Vector3.ClampMagnitude(requestedDirection, 1f);
-            lastServerInputTime = NetworkTime.time;
+            lastServerInputTime = now;
+            nextServerInputAcceptTime = now + serverInputMinInterval;
         }
 
         [Command]
@@ -197,6 +211,11 @@ namespace BlackPonchik.Networking
         {
             if (nameplateText != null)
                 nameplateText.text = displayName;
+        }
+
+        private static bool IsFinite(float value)
+        {
+            return !float.IsNaN(value) && !float.IsInfinity(value);
         }
 
         private static string SanitizeDisplayName(string value)
