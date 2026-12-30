@@ -23,3 +23,10 @@ jobs:
           test -f UnityProject/Assets/Scripts/Networking/NetworkConnectionPanel.cs
           test -f UnityProject/Assets/Editor/BlackPonchikMultiplayerSetup.cs
           test -f Docs/MULTIPLAYER.md
+
+      - name: Check prototype safety and editor setup markers
+        run: |
+          grep -q 'IsFinite(requestedDirection.x)' UnityProject/Assets/Scripts/Networking/NetworkCityPlayer.cs
+          grep -q 'serverInputMinInterval' UnityProject/Assets/Scripts/Networking/NetworkCityPlayer.cs
+          grep -q 'LegacyRuntime.ttf' UnityProject/Assets/Editor/BlackPonchikSceneBuilder.cs
+          grep -q 'Preserve any manually placed spawn points' UnityProject/Assets/Editor/BlackPonchikMultiplayerSetup.cs
